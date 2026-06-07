@@ -1,0 +1,16 @@
+torch>=2.5.0
+diffusers>=0.28.0
+transformers>=4.40.0
+accelerate
+voxcpm>=2.0.0
+fastapi>=0.111.0
+uvicorn
+soundfile
+pydub
+Pillow
+pydantic
+pydantic-settings
+httpx
+python-multipart
+huggingface_hub
+fpdf2
