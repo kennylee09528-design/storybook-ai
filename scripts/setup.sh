@@ -4,13 +4,19 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
+if command -v apt-get >/dev/null 2>&1; then
+  apt-get update
+  apt-get install -y ffmpeg git
+fi
+
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 
-mkdir -p third_party models assets/fonts storage/uploads storage/outputs
+mkdir -p models assets/fonts storage/uploads storage/outputs
 
-if [ ! -d third_party/StoryDiffusion ]; then
-  git clone https://github.com/HVision-NKU/StoryDiffusion.git third_party/StoryDiffusion
+STORYDIFFUSION_DIR="${STORYDIFFUSION_REPO:-/root/StoryDiffusion}"
+if [ ! -d "$STORYDIFFUSION_DIR" ]; then
+  git clone https://github.com/HVision-NKU/StoryDiffusion.git "$STORYDIFFUSION_DIR"
 fi
 
 if [ ! -f assets/fonts/NotoSansSC-Regular.otf ]; then
